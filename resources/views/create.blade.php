@@ -11,7 +11,6 @@
         @error('name') <span class="error-message">{{ $message }}</span> @enderror
         <br>
 
-
         <input type="text" name="height" placeholder="height" value="{{ old('height') }}" />
         @error('height') <span class="error-message">{{ $message }}</span> @enderror<br>
 

@@ -65,12 +65,12 @@ Route::get('/dragons/create', function() {
 // action Show
 // il existe la méthode find($id) depuis un Model permettant de retrouver le modèle à l'id donné
 
-Route::get('/dragons/{id}', function(int $id) {
-    $dragon = Dragon::findOrFail($id);
+Route::get('/dragons/{dragon}', function(Dragon $dragon) {
     return view('show', compact('dragon'));
 });
 
 
+// store
 Route::post('/dragons', function() {
 
     // Valider les données
@@ -95,4 +95,23 @@ Route::post('/dragons', function() {
     $d->save();
 
     return redirect('/dragons/'.$d->id);
+});
+
+// index, show, create, store
+// edit, update, delete
+
+// edit
+Route::get('/dragons/{dragon}/edit', function(Dragon $dragon) {
+    dd($dragon);
+});
+
+// update
+Route::patch('/dragons/{dragon}', function(Dragon $dragon) {
+    // valider les données du formulaire
+    // mettre à jour le dragon
+});
+
+Route::delete('/dragons/{dragon}', function(Dragon $dragon) {
+    // supprimer le dragon
+    // rediriger vers l'index
 });
