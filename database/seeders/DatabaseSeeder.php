@@ -16,12 +16,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // User::factory(10000)->create();
 
 
         $d = new Dragon;
@@ -423,6 +418,10 @@ class DatabaseSeeder extends Seeder
         $d->is_in_team = 0;
         $d->image_path = 'https://monsterhunterwiki.org/images/6/64/MHST2-Arzuros_Render.png';
         $d->save();
+
+
+
+        //Human::factory(150)->create();
 
 
 
