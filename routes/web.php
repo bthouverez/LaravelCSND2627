@@ -76,7 +76,7 @@ Route::post('/dragons', function() {
     // Valider les données
     request()->validate([
         'name' => ['required', 'min:3', 'max:20', 'unique:dragons'],
-        'level' => ['required', 'integer'],
+        'level' => ['required', 'integer', 'max:99'],
         'height' => ['required', 'decimal:2'],
         'born_at' => ['required', 'date', Rule::date()->beforeOrEqual(today())],
         'type' => ['required', Rule::in(['speed', 'strength', 'technical'])],
@@ -97,21 +97,42 @@ Route::post('/dragons', function() {
     return redirect('/dragons/'.$d->id);
 });
 
-// index, show, create, store
-// edit, update, delete
 
 // edit
 Route::get('/dragons/{dragon}/edit', function(Dragon $dragon) {
-    dd($dragon);
+    return view('edit', compact('dragon'));
 });
 
 // update
 Route::patch('/dragons/{dragon}', function(Dragon $dragon) {
-    // valider les données du formulaire
-    // mettre à jour le dragon
+
+    // Valider les données
+    request()->validate([
+        'name' => ['required', 'min:3', 'max:20', 'unique:dragons'],
+        'level' => ['required', 'integer', 'max:99'],
+        'height' => ['required', 'decimal:2'],
+        'born_at' => ['required', 'date', Rule::date()->beforeOrEqual(today())],
+        'type' => ['required', Rule::in(['speed', 'strength', 'technical'])],
+    ]);
+
+
+    $dragon->name = request('name');
+    $dragon->level = request('level');
+    $dragon->height = request('height');
+    $dragon->born_at = request('born_at');
+    $dragon->type = request('type');
+    $dragon->image_path = request('image_path');
+    $dragon->is_in_team = request('is_in_team') ? true : false;
+    $dragon->save();
+
+    return redirect('/dragons/'.$dragon->id);
 });
 
+// destroy
 Route::delete('/dragons/{dragon}', function(Dragon $dragon) {
     // supprimer le dragon
+    $dragon->delete();
+
     // rediriger vers l'index
+    return redirect('/dragons');
 });

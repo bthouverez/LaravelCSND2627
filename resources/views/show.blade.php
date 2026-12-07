@@ -8,6 +8,12 @@
 
 
 @section('content')
+
+    <form method="POST" action="/dragons/{{ $dragon->id }}">
+        @method('DELETE')
+        <button>Supprimer le dragon</button>
+    </form>
+
     <ul>
         <img width="150" style="float: right"
             src="{{ $dragon->image_path }}"    
