@@ -35,3 +35,8 @@ Route::delete('/dragons/{dragon}', [DragonController::class, 'destroy']);
 */
 
 Route::resource('/dragons', DragonController::class);
+
+
+
+//php artisan make:model Human -mfrc
+
