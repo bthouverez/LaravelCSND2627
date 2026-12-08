@@ -206,7 +206,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 13.6;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/6/69/MHWI-Ebony_Odogaron_Render.png';
+        $d->image_path = 'https://lh3.googleusercontent.com/Yo4WezFNSxk1yE0kdKd9_CDRTFtcDXNnhijsxk3AW4bDmV9YOYYPwpVEfg7fzKmQjyI5V6XQ5zrqYbwfUXWcOEXRh27fZxwIcxU-=s0-e365';
         $d->save();
  
         $d = new Dragon;
