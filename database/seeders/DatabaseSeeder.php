@@ -16,7 +16,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10000)->create();
+        // User::factory(10)->create();
+
+        User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+        ]);
 
 
         $d = new Dragon;
@@ -56,7 +61,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 16.8;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/a/ad/MHST3-Zinogre_Monstie_Render_001.webp';
+        $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-zinogre-1.png';
         $d->save();
  
         $d = new Dragon;
@@ -86,7 +91,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 18.3;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/6/62/MHST3-Tigrex_Monstie_Render_001.webp';
+        $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-tigrex-1.png';
         $d->save();
  
         $d = new Dragon;
@@ -96,7 +101,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 19.5;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/a/ab/MHST3-Diablos_Render_001.png';
+        $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster16.png';
         $d->save();
  
         $d = new Dragon;
@@ -106,7 +111,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 14.2;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/1/14/MHST3-Gaul_%26_Legia_Render_001.webp';
+        $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster05.png';
         $d->save();
  
         $d = new Dragon;
@@ -116,7 +121,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 17.1;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/3/34/MHST2-Barioth_Render.png';
+        $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-barioth-2.png';
         $d->save();
  
         $d = new Dragon;
@@ -126,7 +131,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 17.8;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/f/fc/MHST3-Glavenus_Render_001.png';
+        $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster34.png';
         $d->save();
  
         $d = new Dragon;
@@ -146,7 +151,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 18.9;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/b/ba/MHST3-Lagiacrus_Render_001.png';
+        $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster17.png';
         $d->save();
  
         $d = new Dragon;
@@ -166,7 +171,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 20.5;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/c/c8/MHST2-Velkhana_Monstie_Render.png';
+        $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster33.png';
         $d->save();
  
         $d = new Dragon;
@@ -176,7 +181,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 19.8;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/5/5a/MHST3-Malzeno_Render_001.webp';
+        $d->image_path = 'https://static.wikia.nocookie.net/mogapedia/images/e/ee/MHRS-Primordial_Malzeno_Render_001.png/revision/latest?cb=20230607193230&path-prefix=fr';
         $d->save();
  
         $d = new Dragon;
@@ -186,7 +191,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 16.1;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/4/41/MHST3-Anjanath_Render_001.png';
+        $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster04.png';
         $d->save();
  
         $d = new Dragon;
@@ -206,7 +211,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 13.6;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/6/69/MHWI-Ebony_Odogaron_Render.png';
+        $d->image_path = 'https://lh3.googleusercontent.com/Yo4WezFNSxk1yE0kdKd9_CDRTFtcDXNnhijsxk3AW4bDmV9YOYYPwpVEfg7fzKmQjyI5V6XQ5zrqYbwfUXWcOEXRh27fZxwIcxU-=s0-e365';
         $d->save();
  
         $d = new Dragon;
@@ -266,7 +271,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 18.5;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/b/b8/MHST2-Deviljho_Render.png';
+        $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-deviljho-1.png';
         $d->save();
  
         $d = new Dragon;
@@ -296,7 +301,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 12.8;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/7/7b/MHST3-Invasive_Yian_Garuga_Render_001.webp';
+        $d->image_path = 'https://www.monsterhunter.com/stories3-quiz/assets/images/monsties/result13_sp.png';
         $d->save();
  
         $d = new Dragon;
@@ -306,7 +311,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 19;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/2/2f/MH3U-Uragaan_Render_001.webp';
+        $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-uragaan-1.png';
         $d->save();
  
         $d = new Dragon;
@@ -316,7 +321,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 18;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/c/c5/MHST2-Gravios_Render.png';
+        $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-gravios-2.png';
         $d->save();
  
         $d = new Dragon;
@@ -326,7 +331,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 11.5;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/2/21/MHST2-Barroth_Render.png';
+        $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-barroth-1.png';
         $d->save();
  
         $d = new Dragon;
@@ -336,7 +341,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 10.5;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/1/1c/MHST3-Khezu_Render_001.png';
+        $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-khezu-1.png';
         $d->save();
  
         $d = new Dragon;
@@ -366,7 +371,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 13.5;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/7/79/MHST2-Nerscylla_Render.png';
+        $d->image_path = 'https://static.wikia.nocookie.net/mogapedia/images/0/09/MHWilds-Nerscylla_Render_001.png/revision/latest/scale-to-width-down/500?cb=20250204225711&path-prefix=fr';
         $d->save();
  
         $d = new Dragon;
@@ -396,7 +401,7 @@ class DatabaseSeeder extends Seeder
         $d->height = 8.5;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/1/16/MHST3-Yian_Kut_Ku_Render_001.png';
+        $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-yian_kut-ku-2.png';
         $d->save();
  
         $d = new Dragon;
@@ -416,12 +421,8 @@ class DatabaseSeeder extends Seeder
         $d->height = 9;
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
-        $d->image_path = 'https://monsterhunterwiki.org/images/6/64/MHST2-Arzuros_Render.png';
+        $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-arzuros-2.png';
         $d->save();
-
-
-
-        //Human::factory(150)->create();
 
 
 
