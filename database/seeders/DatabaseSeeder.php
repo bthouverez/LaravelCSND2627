@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\Dragon;
+use App\Models\Human;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -23,6 +24,8 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
+        $nbHumans = 10000;
+        Human::factory($nbHumans)->create();
 
         $d = new Dragon;
         $d->name = 'Astalos_Prince_Orage';
@@ -32,6 +35,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://i.redd.it/nqikxlsf9sj71.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -42,6 +46,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-rathalos-2.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -52,6 +57,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-rathian-1.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -62,6 +68,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-zinogre-1.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -72,6 +79,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster12.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -82,6 +90,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://i.redd.it/qvgc6nozsbog1.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -92,6 +101,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-tigrex-1.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -102,6 +112,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster16.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -112,6 +123,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster05.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -122,6 +134,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-barioth-2.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -132,6 +145,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster34.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -142,6 +156,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://lh3.googleusercontent.com/DhpzTAe7EVU-9pzWz2tiK17fHP5C9v5cXaGXZCzdmnCme0DrgD87z2xdAbH9HV2urek1YGxLKP_AInz9foJEdqGEMnLplaNFYQur=s0-e365';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -152,6 +167,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster17.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -162,6 +178,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://lh3.googleusercontent.com/mz4yxvD4oQ5V8Dy2kB3y_OvTko_XZhbl4nTiSKE60pPf_MlXjXLaRskV0Vcq1rM_hri6kpJEQtHeEfY8luKxx02fWTK-xmcjD5Y=s0-e365';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -172,6 +189,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster33.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -182,6 +200,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://static.wikia.nocookie.net/mogapedia/images/e/ee/MHRS-Primordial_Malzeno_Render_001.png/revision/latest?cb=20230607193230&path-prefix=fr';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -192,6 +211,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster04.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -202,6 +222,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://static.wikia.nocookie.net/mogapedia/images/5/51/MHWI-Brachydios_Render_002.png/revision/latest?cb=20240306161223&path-prefix=fr';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -212,6 +233,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://lh3.googleusercontent.com/Yo4WezFNSxk1yE0kdKd9_CDRTFtcDXNnhijsxk3AW4bDmV9YOYYPwpVEfg7fzKmQjyI5V6XQ5zrqYbwfUXWcOEXRh27fZxwIcxU-=s0-e365';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -222,6 +244,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-seregios-1.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -232,6 +255,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.eclypsia.com/wp-content/uploads/eclypsia/2022/12/27.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -242,6 +266,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster42.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -252,6 +277,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster41.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -262,6 +288,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster24.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -272,6 +299,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-deviljho-1.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -282,6 +310,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/world-iceborne/topics/rajang/images/img01.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -292,6 +321,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster31.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -302,6 +332,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories3-quiz/assets/images/monsties/result13_sp.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -312,6 +343,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-uragaan-1.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -322,6 +354,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-gravios-2.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -332,6 +365,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-barroth-1.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -342,6 +376,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-khezu-1.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -352,6 +387,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories2/assets/images/monster/pic_monster15.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -362,6 +398,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://static.wikia.nocookie.net/mogapedia/images/6/64/MHWilds-Congalala_Render_001.png/revision/latest?cb=20240929070347&path-prefix=fr';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -372,6 +409,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://static.wikia.nocookie.net/mogapedia/images/0/09/MHWilds-Nerscylla_Render_001.png/revision/latest/scale-to-width-down/500?cb=20250204225711&path-prefix=fr';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -382,6 +420,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://static.wikia.nocookie.net/mogapedia/images/c/c9/MHRise-Royal_Ludroth_Render_001.png/revision/latest?cb=20201211121905&path-prefix=fr';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -392,6 +431,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://mhst1.monsterbuddy.app/_nuxt/img/Qurupeco.1214967.webp';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -402,6 +442,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-yian_kut-ku-2.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -412,6 +453,7 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-lagombi-2.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
  
         $d = new Dragon;
@@ -422,8 +464,8 @@ class DatabaseSeeder extends Seeder
         $d->born_at = '2026-01-03';
         $d->is_in_team = 0;
         $d->image_path = 'https://www.monsterhunter.com/stories/assets/images/monsters/img-arzuros-2.png';
+        $d->human_id = rand(1, $nbHumans);
         $d->save();
-
 
 
     }

@@ -1,3 +1,1124 @@
-body  { background-color: darkorange; padding: 0 }
-.error-message { color: red; font-size: 75% }
-nav { background-color: orange; padding : 15px; margin: 0 }
+.content {
+	width: 80%;
+	margin: auto;
+}
+
+.content table {
+	width: 100%;
+}
+
+/* =========================================================
+   Formulaires dragons : l'antre du dragon
+   ========================================================= */
+
+:root {
+	--blood: #b71925;
+	--blood-bright: #e33a32;
+	--ember: #f39c12;
+	--bone: #fff2d8;
+	--ash: #171313;
+	--scorched: #221a19;
+}
+
+.dragon-form,
+.dragon-card,
+.dragon-list {
+	position: relative;
+	max-width: 640px;
+	margin: 40px auto 60px;
+	padding: 40px 40px 36px;
+	background:
+		radial-gradient(ellipse at top right, rgba(183, 25, 37, 0.25), transparent 60%),
+		radial-gradient(ellipse at bottom left, rgba(243, 156, 18, 0.10), transparent 55%),
+		var(--ash);
+	border: 1px solid rgba(227, 58, 50, 0.35);
+	border-radius: 18px;
+	box-shadow:
+		0 0 0 1px rgba(0, 0, 0, 0.6) inset,
+		0 20px 50px rgba(0, 0, 0, 0.6),
+		0 0 40px rgba(183, 25, 37, 0.15);
+	overflow: hidden;
+}
+
+/* Rangée de crocs en haut du formulaire */
+.dragon-form::before,
+.dragon-card::before,
+.dragon-list::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 14px;
+	background:
+		linear-gradient(135deg, var(--bone) 25%, transparent 25%) 0 0 / 28px 14px repeat-x,
+		linear-gradient(225deg, var(--bone) 25%, transparent 25%) 0 0 / 28px 14px repeat-x;
+	opacity: 0.85;
+}
+
+.dragon-form h1,
+.dragon-card h1,
+.dragon-list h1 {
+	margin-top: 6px;
+	font-size: 2rem;
+	letter-spacing: 0.02em;
+	background: linear-gradient(90deg, var(--blood-bright), var(--ember));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.form-subtitle {
+	margin: 4px 0 28px;
+	color: var(--text-gray, #a0a0a0);
+	font-style: italic;
+}
+
+.form-subtitle strong {
+	color: var(--bone);
+	font-style: normal;
+}
+
+/* Champs */
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 20px;
+	flex: 1;
+	min-width: 0;
+}
+
+.field-row {
+	display: flex;
+	gap: 20px;
+}
+
+.field label {
+	font-size: 0.8rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	color: var(--ember);
+}
+
+.dragon-form input[type="text"],
+.dragon-form input[type="number"],
+.dragon-form input[type="date"],
+.dragon-form select {
+	width: 100%;
+	padding: 12px 14px;
+	font: inherit;
+	color: var(--bone);
+	background: var(--scorched);
+	border: 1px solid #3a2a28;
+	border-radius: 10px;
+	outline: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+	color-scheme: dark;
+}
+
+.dragon-form input::placeholder {
+	color: #6e5c58;
+}
+
+.dragon-form input:hover,
+.dragon-form select:hover {
+	border-color: #5a3a36;
+}
+
+/* Le champ "prend feu" au focus */
+.dragon-form input:focus,
+.dragon-form select:focus {
+	border-color: var(--ember);
+	background: #2a1d1b;
+	box-shadow:
+		0 0 0 3px rgba(243, 156, 18, 0.18),
+		0 0 18px rgba(227, 58, 50, 0.35);
+}
+
+.dragon-form select {
+	appearance: none;
+	cursor: pointer;
+	padding-right: 40px;
+	background-image:
+		linear-gradient(45deg, transparent 50%, var(--ember) 50%),
+		linear-gradient(135deg, var(--ember) 50%, transparent 50%);
+	background-position:
+		calc(100% - 20px) 50%,
+		calc(100% - 14px) 50%;
+	background-size: 6px 6px;
+	background-repeat: no-repeat;
+}
+
+.dragon-form select option {
+	background: var(--ash);
+	color: var(--bone);
+}
+
+/* Erreurs : marquées au sang */
+.error-message {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.85rem;
+	color: var(--blood-bright);
+}
+
+.error-message::before {
+	content: "🩸";
+	font-size: 0.8rem;
+}
+
+.field:has(.error-message) input,
+.field:has(.error-message) select {
+	border-color: var(--blood);
+	box-shadow: 0 0 0 3px rgba(183, 25, 37, 0.2);
+}
+
+/* Case à cocher */
+.checkbox-field {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 6px 0 28px;
+	padding: 14px 16px;
+	border: 1px dashed #3a2a28;
+	border-radius: 10px;
+	cursor: pointer;
+	user-select: none;
+	transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.checkbox-field:hover {
+	border-color: var(--blood);
+	background: rgba(183, 25, 37, 0.08);
+}
+
+.checkbox-field input[type="checkbox"] {
+	appearance: none;
+	flex-shrink: 0;
+	width: 22px;
+	height: 22px;
+	border: 2px solid var(--blood);
+	border-radius: 6px;
+	background: var(--scorched);
+	display: grid;
+	place-content: center;
+	cursor: pointer;
+	transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.checkbox-field input[type="checkbox"]::after {
+	content: "🔥";
+	font-size: 0.8rem;
+	transform: scale(0);
+	transition: transform 0.15s ease;
+}
+
+.checkbox-field input[type="checkbox"]:checked {
+	background: var(--blood);
+	box-shadow: 0 0 12px rgba(227, 58, 50, 0.6);
+}
+
+.checkbox-field input[type="checkbox"]:checked::after {
+	transform: scale(1);
+}
+
+.checkbox-field input[type="checkbox"]:focus-visible {
+	outline: 2px solid var(--ember);
+	outline-offset: 2px;
+}
+
+.checkbox-field span {
+	color: var(--bone);
+}
+
+/* Bouton : souffle de feu */
+.dragon-form button,
+.dragon-btn {
+	width: 100%;
+	padding: 14px 24px;
+	font: inherit;
+	font-weight: 700;
+	font-size: 1rem;
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+	color: var(--bone);
+	background: linear-gradient(135deg, var(--blood) 0%, var(--blood-bright) 50%, var(--ember) 100%);
+	background-size: 200% 100%;
+	background-position: 0% 50%;
+	border: none;
+	border-radius: 10px;
+	cursor: pointer;
+	box-shadow: 0 8px 24px rgba(183, 25, 37, 0.4);
+	transition: background-position 0.4s ease, transform 0.15s ease, box-shadow 0.3s ease;
+}
+
+.dragon-form button:hover,
+.dragon-btn:hover {
+	background-position: 100% 50%;
+	transform: translateY(-2px);
+	box-shadow: 0 12px 30px rgba(243, 156, 18, 0.35);
+}
+
+.dragon-form button:active,
+.dragon-btn:active {
+	transform: translateY(0);
+}
+
+.dragon-form button:focus-visible,
+.dragon-btn:focus-visible {
+	outline: 2px solid var(--bone);
+	outline-offset: 3px;
+}
+
+/* =========================================================
+   Formulaires humains : la fiche de la proie, à moitié dévorée
+   ========================================================= */
+
+.human-form,
+.human-card,
+.human-list {
+	--parchment: #efe1c0;
+	--parchment-dark: #d9c59a;
+	--ink: #2b1d14;
+	--ink-faded: #6b5641;
+	--dried-blood: #7d1018;
+
+	position: relative;
+	max-width: 600px;
+	margin: 40px auto 60px;
+	padding: 44px 44px 40px;
+	font-family: Georgia, 'Times New Roman', serif;
+	color: var(--ink);
+	background:
+		radial-gradient(circle at 18% 82%, rgba(125, 16, 24, 0.18) 0 34px, transparent 36px),
+		radial-gradient(circle at 24% 88%, rgba(125, 16, 24, 0.12) 0 12px, transparent 14px),
+		radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.35), transparent 60%),
+		radial-gradient(ellipse at center, transparent 55%, rgba(120, 85, 40, 0.35) 100%),
+		var(--parchment);
+	border-radius: 4px 4px 10px 6px;
+	box-shadow:
+		0 0 0 1px rgba(0, 0, 0, 0.25) inset,
+		0 18px 45px rgba(0, 0, 0, 0.7);
+	transform: rotate(-0.6deg);
+	overflow: hidden;
+}
+
+/* Trois coups de griffe à travers la fiche */
+.human-form::before,
+.human-card::before,
+.human-list::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background:
+		linear-gradient(118deg, transparent 47.6%, rgba(125, 16, 24, 0.35) 48%, rgba(125, 16, 24, 0.12) 48.6%, transparent 49%) -90px 140px / 100% 100% no-repeat,
+		linear-gradient(118deg, transparent 47.6%, rgba(125, 16, 24, 0.35) 48%, rgba(125, 16, 24, 0.12) 48.6%, transparent 49%) -60px 140px / 100% 100% no-repeat,
+		linear-gradient(118deg, transparent 47.6%, rgba(125, 16, 24, 0.35) 48%, rgba(125, 16, 24, 0.12) 48.6%, transparent 49%) -30px 140px / 100% 100% no-repeat;
+}
+
+/* La morsure : un coin arraché, bords ensanglantés */
+.human-form::after,
+.human-card::after,
+.human-list::after {
+	content: "";
+	position: absolute;
+	top: -10px;
+	right: -10px;
+	width: 180px;
+	height: 180px;
+	pointer-events: none;
+	--hole: var(--primary-dark, #0a0a0a);
+	background:
+		radial-gradient(circle at 150px 30px, var(--hole) 0 78px, var(--dried-blood) 79px 82px, transparent 84px),
+		radial-gradient(circle at 70px 34px, var(--hole) 0 24px, var(--dried-blood) 25px 28px, transparent 30px),
+		radial-gradient(circle at 108px 72px, var(--hole) 0 26px, var(--dried-blood) 27px 30px, transparent 32px),
+		radial-gradient(circle at 146px 110px, var(--hole) 0 24px, var(--dried-blood) 25px 28px, transparent 30px),
+		radial-gradient(circle at 40px 20px, var(--hole) 0 14px, var(--dried-blood) 15px 17px, transparent 19px),
+		radial-gradient(circle at 168px 150px, var(--hole) 0 14px, var(--dried-blood) 15px 17px, transparent 19px);
+}
+
+.human-form h1,
+.human-card h1,
+.human-list h1 {
+	position: relative;
+	font-size: 2rem;
+	font-weight: 700;
+	font-style: italic;
+	color: var(--ink);
+	padding-right: 120px;
+	border-bottom: 2px solid var(--ink);
+	padding-bottom: 6px;
+	margin-bottom: 6px;
+}
+
+.human-form .form-subtitle,
+.human-card .form-subtitle,
+.human-list .form-subtitle {
+	position: relative;
+	margin: 0 0 30px;
+	padding-right: 110px;
+	color: var(--ink-faded);
+	font-style: italic;
+}
+
+.human-form .form-subtitle strong,
+.human-card .form-subtitle strong,
+.human-list .form-subtitle strong {
+	color: var(--dried-blood);
+}
+
+.human-form .field {
+	position: relative;
+}
+
+.human-form .field label {
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: 0.85rem;
+	font-weight: 700;
+	font-variant: small-caps;
+	text-transform: none;
+	letter-spacing: 0.08em;
+	color: var(--ink);
+}
+
+/* Champs façon ligne de formulaire à remplir à la plume */
+.human-form input[type="text"],
+.human-form input[type="number"],
+.human-form input[type="date"] {
+	width: 100%;
+	padding: 8px 4px;
+	font: inherit;
+	font-size: 1.05rem;
+	color: var(--ink);
+	background: transparent;
+	border: none;
+	border-bottom: 2px dotted var(--ink-faded);
+	border-radius: 0;
+	outline: none;
+	transition: border-color 0.2s ease, background 0.2s ease;
+	color-scheme: light;
+}
+
+.human-form input::placeholder {
+	color: #a08c70;
+	font-style: italic;
+}
+
+.human-form input:hover {
+	border-bottom-color: var(--ink);
+}
+
+/* Au focus, la proie transpire : le champ tremble et rougit */
+.human-form input:focus {
+	border-bottom: 2px solid var(--dried-blood);
+	background: rgba(125, 16, 24, 0.06);
+	animation: tremble 0.25s linear 2;
+}
+
+@keyframes tremble {
+	0%, 100% { transform: translateX(0); }
+	25% { transform: translateX(-1.5px); }
+	75% { transform: translateX(1.5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.human-form input:focus {
+		animation: none;
+	}
+}
+
+.human-form .error-message {
+	color: var(--dried-blood);
+	font-style: italic;
+}
+
+.human-form .error-message::before {
+	content: "✗";
+	font-weight: 700;
+}
+
+.human-form .field:has(.error-message) input {
+	border-bottom: 2px solid var(--dried-blood);
+	box-shadow: none;
+}
+
+/* Bouton : tampon "approuvé pour consommation" */
+.human-form button,
+.human-btn {
+	position: relative;
+	display: block;
+	margin: 18px auto 0;
+	padding: 12px 36px;
+	font-family: Georgia, 'Times New Roman', serif;
+	font-weight: 700;
+	font-size: 1.05rem;
+	text-transform: uppercase;
+	letter-spacing: 0.25em;
+	color: var(--dried-blood);
+	background: transparent;
+	border: 3px double var(--dried-blood);
+	border-radius: 6px;
+	cursor: pointer;
+	transform: rotate(-3deg);
+	transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.human-form button:hover,
+.human-btn:hover {
+	color: var(--parchment);
+	background: var(--dried-blood);
+	transform: rotate(-3deg) scale(1.05);
+}
+
+.human-form button:active,
+.human-btn:active {
+	transform: rotate(-3deg) scale(0.97);
+}
+
+.human-form button:focus-visible,
+.human-btn:focus-visible {
+	outline: 2px dashed var(--ink);
+	outline-offset: 4px;
+}
+
+/* =========================================================
+   Pages index & show : éléments communs
+   ========================================================= */
+
+.dragon-list,
+.human-list {
+	max-width: 1100px;
+}
+
+.list-header {
+	position: relative;
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-bottom: 12px;
+}
+
+.list-header .form-subtitle {
+	margin-bottom: 0;
+}
+
+.table-wrap {
+	position: relative;
+	overflow-x: auto;
+}
+
+.back-link {
+	position: relative;
+	display: inline-block;
+	margin-bottom: 14px;
+	font-size: 0.9rem;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.card-actions {
+	position: relative;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 14px;
+	margin-top: 30px;
+}
+
+.card-actions form {
+	margin: 0;
+}
+
+.stats {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.stats .stat-wide {
+	grid-column: 1 / -1;
+}
+
+/* =========================================================
+   Dragons : index & show
+   ========================================================= */
+
+.dragon-btn {
+	display: inline-block;
+	width: auto;
+	text-align: center;
+	text-decoration: none;
+}
+
+.dragon-btn-ghost {
+	color: var(--blood-bright);
+	background: transparent;
+	border: 1px solid var(--blood);
+	box-shadow: none;
+}
+
+.dragon-btn-ghost:hover {
+	color: var(--bone);
+	background: var(--blood);
+	box-shadow: 0 0 20px rgba(183, 25, 37, 0.5);
+}
+
+.dragon-card .back-link,
+.dragon-list .back-link {
+	color: var(--text-gray, #a0a0a0);
+}
+
+.dragon-card .back-link:hover {
+	color: var(--ember);
+}
+
+/* Tableau de la horde */
+.dragon-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0 8px;
+}
+
+.dragon-table th {
+	padding: 8px 14px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-align: left;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	color: var(--ember);
+	white-space: nowrap;
+}
+
+.dragon-table td {
+	padding: 10px 14px;
+	color: var(--bone);
+	background: var(--scorched);
+	border-top: 1px solid #3a2a28;
+	border-bottom: 1px solid #3a2a28;
+	vertical-align: middle;
+	white-space: nowrap;
+	transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.dragon-table td:first-child {
+	border-left: 1px solid #3a2a28;
+	border-radius: 10px 0 0 10px;
+}
+
+.dragon-table td:last-child {
+	border-right: 1px solid #3a2a28;
+	border-radius: 0 10px 10px 0;
+}
+
+.dragon-table tbody tr:hover td {
+	background: #2e1d1b;
+	border-color: var(--blood);
+}
+
+.cell-id {
+	font-variant-numeric: tabular-nums;
+	opacity: 0.6;
+}
+
+.dragon-thumb {
+	display: block;
+	width: 72px;
+	height: 54px;
+	object-fit: cover;
+	border-radius: 8px;
+	border: 1px solid var(--blood);
+	background: var(--ash);
+}
+
+.dragon-name {
+	font-weight: 700;
+	color: var(--bone);
+	text-decoration: none;
+	transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.dragon-name:hover {
+	color: var(--ember);
+	text-shadow: 0 0 12px rgba(243, 156, 18, 0.5);
+}
+
+/* Badges de type */
+.badge {
+	display: inline-block;
+	padding: 3px 12px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	border-radius: 999px;
+	border: 1px solid currentColor;
+}
+
+.badge-strength {
+	color: var(--blood-bright);
+	background: rgba(227, 58, 50, 0.12);
+}
+
+.badge-speed {
+	color: var(--ember);
+	background: rgba(243, 156, 18, 0.12);
+}
+
+.badge-technical {
+	color: var(--bone);
+	background: rgba(255, 242, 216, 0.08);
+}
+
+.team-yes {
+	color: var(--ember);
+	font-weight: 600;
+}
+
+.team-no {
+	color: var(--text-gray, #a0a0a0);
+}
+
+/* Jauge de niveau : une barre de feu */
+.level-bar {
+	position: relative;
+	width: 140px;
+	height: 20px;
+	background: #120d0c;
+	border: 1px solid #3a2a28;
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.level-bar::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: calc(var(--lvl, 0) / 99 * 100%);
+	background: linear-gradient(90deg, var(--blood), var(--blood-bright), var(--ember));
+	box-shadow: 0 0 10px rgba(243, 156, 18, 0.6);
+}
+
+.level-bar span {
+	position: relative;
+	display: block;
+	padding-left: 10px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 18px;
+	color: var(--bone);
+	text-shadow: 0 1px 2px #000;
+}
+
+.stat-wide .level-bar {
+	width: 100%;
+	height: 24px;
+}
+
+.stat-wide .level-bar span {
+	line-height: 22px;
+}
+
+/* Fiche d'un dragon */
+.dragon-card {
+	max-width: 860px;
+}
+
+.card-body {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 32px;
+	align-items: flex-start;
+}
+
+.dragon-portrait {
+	width: 260px;
+	aspect-ratio: 1;
+	max-width: 100%;
+	object-fit: cover;
+	border-radius: 14px;
+	border: 2px solid var(--blood);
+	background: var(--scorched);
+	box-shadow: 0 0 30px rgba(183, 25, 37, 0.35);
+}
+
+.card-info {
+	flex: 1;
+	min-width: 240px;
+}
+
+.dragon-card .stats > div {
+	padding: 12px 14px;
+	background: var(--scorched);
+	border: 1px solid #3a2a28;
+	border-radius: 10px;
+}
+
+.dragon-card .stats dt {
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	color: var(--ember);
+	margin-bottom: 4px;
+}
+
+.dragon-card .stats dd {
+	margin: 0;
+	font-size: 1.1rem;
+	color: var(--bone);
+}
+
+/* =========================================================
+   Humains : index & show
+   ========================================================= */
+
+.human-btn {
+	display: inline-block;
+	margin: 0;
+	text-decoration: none;
+}
+
+.human-btn-danger {
+	color: var(--parchment);
+	background: var(--dried-blood);
+}
+
+.human-btn-danger:hover {
+	background: #4f0a10;
+}
+
+.human-card .back-link,
+.human-list .back-link {
+	color: var(--ink-faded);
+	font-style: italic;
+}
+
+.human-card .back-link:hover {
+	color: var(--dried-blood);
+}
+
+/* Le bouton ne doit pas finir dans la morsure */
+.human-list .list-header {
+	padding-right: 140px;
+}
+
+.human-list .list-header h1 {
+	padding-right: 0;
+}
+
+.human-list .list-header .form-subtitle {
+	padding-right: 0;
+}
+
+.human-card {
+	max-width: 620px;
+}
+
+/* Registre des proies */
+.human-table {
+	position: relative;
+	width: 100%;
+	margin-top: 18px;
+	border-collapse: collapse;
+}
+
+.human-table th {
+	padding: 8px 12px;
+	text-align: left;
+	font-variant: small-caps;
+	font-size: 0.95rem;
+	letter-spacing: 0.06em;
+	color: var(--ink);
+	border-bottom: 2px solid var(--ink);
+	white-space: nowrap;
+}
+
+.human-table td {
+	padding: 10px 12px;
+	color: var(--ink);
+	border-bottom: 1px dotted var(--ink-faded);
+	vertical-align: middle;
+	white-space: nowrap;
+	transition: background 0.2s ease;
+}
+
+.human-table tbody tr:hover td {
+	background: rgba(125, 16, 24, 0.07);
+}
+
+.human-name {
+	font-weight: 700;
+	color: var(--ink);
+	text-decoration: underline dotted var(--ink-faded);
+	text-underline-offset: 3px;
+	transition: color 0.2s ease;
+}
+
+.human-name:hover {
+	color: var(--dried-blood);
+	text-decoration-color: var(--dried-blood);
+}
+
+/* Jauge d'embonpoint : plus c'est plein, plus c'est appétissant */
+.fat-gauge {
+	position: relative;
+	width: 160px;
+	height: 20px;
+	background: rgba(255, 255, 255, 0.35);
+	border: 1px solid var(--ink);
+	border-radius: 3px;
+	overflow: hidden;
+}
+
+.fat-gauge::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: calc(var(--fat, 0) * 1%);
+	background:
+		repeating-linear-gradient(135deg, transparent 0 6px, rgba(255, 255, 255, 0.25) 6px 9px),
+		linear-gradient(90deg, #e9cf86, #d99a4e, var(--dried-blood));
+}
+
+.fat-gauge span {
+	position: relative;
+	display: block;
+	padding-left: 8px;
+	font-size: 0.8rem;
+	font-weight: 700;
+	line-height: 18px;
+	color: var(--ink);
+}
+
+.stat-wide .fat-gauge {
+	width: 100%;
+	height: 24px;
+}
+
+.stat-wide .fat-gauge span {
+	line-height: 22px;
+}
+
+/* Fiche d'un humain */
+.human-card .stats {
+	position: relative;
+}
+
+.human-card .stats > div {
+	padding: 10px 12px;
+	background: rgba(255, 255, 255, 0.25);
+	border: 1px dashed var(--ink-faded);
+	border-radius: 3px;
+}
+
+.human-card .stats dt {
+	font-variant: small-caps;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	color: var(--ink-faded);
+	margin-bottom: 4px;
+}
+
+.human-card .stats dd {
+	margin: 0;
+	font-size: 1.1rem;
+	color: var(--ink);
+}
+
+/* Dragons dressés par l'humain : médaillons de cire */
+.owned-dragons {
+	position: relative;
+	margin-top: 30px;
+}
+
+.owned-dragons h2 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: 1.25rem;
+	font-variant: small-caps;
+	letter-spacing: 0.06em;
+	color: var(--ink);
+}
+
+/* Filet d'encre qui prolonge le titre */
+.owned-dragons h2::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: var(--ink-faded);
+}
+
+.owned-count {
+	display: inline-grid;
+	place-content: center;
+	min-width: 26px;
+	height: 26px;
+	padding: 0 6px;
+	font-size: 0.85rem;
+	font-variant: normal;
+	letter-spacing: 0;
+	color: var(--parchment);
+	background: var(--dried-blood);
+	border-radius: 999px;
+}
+
+.owned-hint,
+.owned-empty {
+	margin: 4px 0 16px;
+	font-style: italic;
+	color: var(--ink-faded);
+}
+
+.owned-empty {
+	padding: 14px;
+	text-align: center;
+	border: 1px dashed var(--ink-faded);
+	border-radius: 3px;
+}
+
+.dragon-avatars {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+	gap: 18px;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.dragon-avatar-link {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 4px;
+	text-decoration: none;
+	color: var(--ink);
+	border-radius: 6px;
+	transition: transform 0.2s ease, background 0.2s ease;
+}
+
+/* Le portrait en médaillon sombre, cerclé de sang */
+.dragon-avatar {
+	width: 86px;
+	height: 86px;
+	object-fit: cover;
+	border-radius: 50%;
+	background: var(--ash);
+	border: 3px solid var(--ash);
+	box-shadow:
+		0 0 0 2px var(--dried-blood),
+		0 6px 14px rgba(43, 29, 20, 0.45);
+	transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.dragon-avatar-name {
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 700;
+	font-size: 0.95rem;
+}
+
+.dragon-avatar-level {
+	margin-top: -4px;
+	font-size: 0.75rem;
+	font-variant: small-caps;
+	letter-spacing: 0.06em;
+	color: var(--ink-faded);
+}
+
+/* Au survol : le dragon se réveille, l'œil rougeoie */
+.dragon-avatar-link:hover {
+	background: rgba(125, 16, 24, 0.07);
+	transform: translateY(-3px);
+}
+
+.dragon-avatar-link:hover .dragon-avatar {
+	transform: rotate(-4deg) scale(1.06);
+	box-shadow:
+		0 0 0 2px var(--dried-blood),
+		0 0 0 5px rgba(227, 58, 50, 0.35),
+		0 0 22px rgba(227, 58, 50, 0.55);
+}
+
+.dragon-avatar-link:hover .dragon-avatar-name {
+	color: var(--dried-blood);
+}
+
+.dragon-avatar-link:focus-visible {
+	outline: 2px dashed var(--ink);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dragon-avatar-link,
+	.dragon-avatar {
+		transition: none;
+	}
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+	.content {
+		width: auto;
+		margin: 0 16px;
+	}
+
+	.dragon-form,
+	.dragon-card,
+	.dragon-list,
+	.human-form,
+	.human-card,
+	.human-list {
+		padding: 32px 20px 24px;
+	}
+
+	.human-form::after,
+	.human-card::after,
+	.human-list::after {
+		transform: scale(0.7);
+		transform-origin: top right;
+	}
+
+	.human-form h1,
+	.human-form .form-subtitle,
+	.human-card h1,
+	.human-card .form-subtitle {
+		padding-right: 80px;
+	}
+
+	.field-row {
+		flex-direction: column;
+		gap: 0;
+	}
+
+	.human-list .list-header {
+		padding-right: 80px;
+	}
+
+	.dragon-card .stats,
+	.human-card .stats {
+		grid-template-columns: 1fr;
+	}
+
+	.dragon-portrait {
+		width: 100%;
+	}
+
+	.card-actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}

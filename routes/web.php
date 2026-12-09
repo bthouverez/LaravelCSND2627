@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Models\Dragon;
 use Illuminate\Validation\Rule;
 use App\Http\Controllers\DragonController;
+use App\Http\Controllers\HumanController;
 
 /*
 Une route attend "en paramètres" une URL et un type de requête HTTP
@@ -35,6 +36,7 @@ Route::delete('/dragons/{dragon}', [DragonController::class, 'destroy']);
 */
 
 Route::resource('/dragons', DragonController::class);
+Route::resource('/humans', HumanController::class);
 
 
 

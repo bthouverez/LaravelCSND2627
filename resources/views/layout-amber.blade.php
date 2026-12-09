@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title')</title>
     <link rel="stylesheet" href="/amber/templatemo-amber-folio.css">
+    <link rel="stylesheet" href="/style.css">
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
 <!--
 
 TemplateMo 615 Amber Folio
@@ -19,17 +22,128 @@ https://templatemo.com/tm-615-amber-folio
     <header id="header">
         <nav>
             <a href="#home" class="logo">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 20C16.4 20 20 16.4 20 12C20 7.6 16.4 4 12 4C7.6 4 4 7.6 4 12C4 16.4 7.6 20 12 20M12 2C18.5 2 22 6.5 22 12C22 17.5 17.5 22 12 22C6.5 22 2 17.5 2 12C2 6.5 6.5 2 12 2M14.3 16.2L12 10L9.7 16.2L7 11.3L11.3 7L16.2 9.7L14.3 16.2M8.8 17L12 8L15.2 17L20 12L15.2 7L12 15L8.8 7L4 12L8.8 17Z"/>
-                </svg>
-                Amber Folio
+                <svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512"
+     width="512" height="512">
+
+  <g stroke="#171313" stroke-width="9"
+     stroke-linejoin="round" stroke-linecap="round">
+
+    <!-- Corps et ailes du dragon -->
+    <path fill="#B71925" d="
+      M75 365
+      C35 245 95 95 230 55
+      L190 115
+      L270 82
+      L240 145
+      C325 105 410 150 445 220
+      L400 205
+      C465 275 430 360 360 405
+      C290 465 160 465 75 365 Z"/>
+
+    <!-- Aile -->
+    <path fill="#171313" d="
+      M95 345
+      C95 235 150 145 240 110
+      L195 180
+      L270 155
+      L220 225
+      L300 205
+      C245 275 190 325 95 345 Z"/>
+
+    <!-- Ventre -->
+    <path fill="#E33A32" d="
+      M170 355
+      C225 405 320 410 375 350
+      L350 410
+      C285 465 205 425 170 355 Z"/>
+
+    <!-- Tête du dragon -->
+    <path fill="#B71925" d="
+      M285 180
+      C325 125 410 140 455 210
+      L485 250
+      L450 245
+      C470 280 450 310 420 320
+      L350 295
+      L310 275
+      C275 250 260 215 285 180 Z"/>
+
+    <!-- Cornes -->
+    <path fill="#171313" d="
+      M325 165 L300 105 L355 145 Z"/>
+    <path fill="#171313" d="
+      M405 160 L425 105 L435 180 Z"/>
+
+    <!-- Œil -->
+    <path fill="#FFF2D8" stroke="none"
+          d="M405 205 Q425 190 440 210 Q420 225 405 205 Z"/>
+    <circle cx="425" cy="207" r="5" fill="#171313" stroke="none"/>
+
+    <!-- Mâchoire supérieure -->
+    <path fill="#171313" d="
+      M340 260
+      Q405 230 465 260
+      L445 285
+      Q390 260 340 280 Z"/>
+
+    <!-- Dents -->
+    <path fill="#FFF2D8" stroke="none" d="
+      M365 263 L380 285 L390 260
+      L405 280 L418 255
+      L435 275 L445 260 Z"/>
+
+    <!-- Mâchoire inférieure -->
+    <path fill="#B71925" d="
+      M335 290
+      Q395 325 455 295
+      Q445 350 380 345
+      Q350 335 335 290 Z"/>
+
+    <!-- Silhouette humaine : tête -->
+    <circle cx="385" cy="310" r="15"
+            fill="#FFF0D5" stroke="none"/>
+
+    <!-- Corps humain -->
+    <path fill="#FFF0D5" d="
+      M368 325
+      Q385 315 402 325
+      L412 375
+      L397 390
+      L360 375
+      Z"/>
+
+    <!-- Bras gauche -->
+    <path fill="none" stroke="#FFF0D5" stroke-width="12"
+          d="M369 335 L345 370 L335 405"/>
+
+    <!-- Bras droit -->
+    <path fill="none" stroke="#FFF0D5" stroke-width="12"
+          d="M400 335 L425 365 L440 395"/>
+
+    <!-- Jambes -->
+    <path fill="none" stroke="#FFF0D5" stroke-width="14"
+          d="M370 380 L355 430 L340 455"/>
+
+    <path fill="none" stroke="#FFF0D5" stroke-width="14"
+          d="M397 382 L415 425 L430 450"/>
+
+    <!-- Bottes -->
+    <path fill="#FFF0D5" stroke="none" d="
+      M330 450 L345 445 L350 465
+      L325 470 Z"/>
+    <path fill="#FFF0D5" stroke="none" d="
+      M420 445 L435 445 L445 465
+      L420 465 Z"/>
+
+  </g>
+</svg>
+                Dragons eat humans
             </a>
             <ul class="nav-menu" id="navMenu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="/">Home</a></li>
+                <li><a href="/dragons">Dragons</a></li>
+                <li><a href="/humans">Humains</a></li>
             </ul>
             <div class="menu-toggle" id="menuToggle">
                 <span></span>
@@ -40,9 +154,9 @@ https://templatemo.com/tm-615-amber-folio
     </header>
 
    
-
-    @yield('content')
-
+    <div class="content">
+        @yield('content')
+    </div>
 
     <!-- Footer -->
     <footer>

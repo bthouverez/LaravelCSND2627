@@ -9,4 +9,11 @@ class Human extends Model
 {
     /** @use HasFactory<\Database\Factories\HumanFactory> */
     use HasFactory;
+
+
+    // un Human dresse 0 ou plusieurs Dragons
+    // un Human a plusieurs Dragons
+    public function dragons() {
+        return $this->hasMany(Dragon::class);
+    }
 }

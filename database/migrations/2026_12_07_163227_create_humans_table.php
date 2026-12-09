@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('humans', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->date('born_at');
+            $table->float('fatness');
             $table->timestamps();
         });
     }

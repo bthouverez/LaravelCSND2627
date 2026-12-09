@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Dragon;
+use Illuminate\Validation\Rule;
 
 class DragonController extends Controller
 {
@@ -13,19 +14,19 @@ class DragonController extends Controller
     // index
     public function index() {
         $dragons = Dragon::all();
-        return view('index', compact('dragons') );
+        return view('dragons.index', compact('dragons') );
     }
 
 
     // show
     public function show(Dragon $dragon) {
-        return view('show', compact('dragon'));
+        return view('dragons.show', compact('dragon'));
     }
 
 
     // create
     public function create() {
-        return view('create');
+        return view('dragons.create');
     }
 
     // store
@@ -55,7 +56,7 @@ class DragonController extends Controller
 
     // edit
     public function edit(Dragon $dragon) {
-        return view('edit', compact('dragon'));
+        return view('dragons.edit', compact('dragon'));
     }
 
     // update

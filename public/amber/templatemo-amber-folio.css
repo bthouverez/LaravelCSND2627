@@ -94,8 +94,8 @@ nav {
 }
 
 .logo svg {
-	width: 32px;
-	height: 32px;
+	width: 128px;
+	height: 128px;
 	fill: var(--accent-color);
 	opacity: 0.9;
 	transition: all 0.3s ease;

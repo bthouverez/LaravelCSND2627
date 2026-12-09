@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Human;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class HumanController extends Controller
 {
@@ -12,7 +13,8 @@ class HumanController extends Controller
      */
     public function index()
     {
-        //
+        $humans = Human::paginate(25);
+        return view('humans.index', compact('humans'));
     }
 
     /**
@@ -20,7 +22,7 @@ class HumanController extends Controller
      */
     public function create()
     {
-        //
+        return view('humans.create');
     }
 
     /**
@@ -28,7 +30,19 @@ class HumanController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => ['required', 'min:3', 'max:20', 'unique:humans'],
+            'fatness' => ['required', 'decimal:0,4', 'min:0', 'max:100'],
+            'born_at' => ['required', 'date', Rule::date()->beforeOrEqual(today())],
+        ]);
+
+        $human = new Human;
+        $human->name = $request->name;
+        $human->born_at = $request->born_at;
+        $human->fatness = $request->fatness;
+        $human->save();
+
+        return redirect('/humans/'.$human->id);
     }
 
     /**
@@ -36,7 +50,7 @@ class HumanController extends Controller
      */
     public function show(Human $human)
     {
-        //
+        return view('humans.show', compact('human'));
     }
 
     /**
@@ -44,7 +58,7 @@ class HumanController extends Controller
      */
     public function edit(Human $human)
     {
-        //
+        return view('humans.edit', compact('human'));
     }
 
     /**
@@ -52,7 +66,18 @@ class HumanController extends Controller
      */
     public function update(Request $request, Human $human)
     {
-        //
+        $request->validate([
+            'name' => ['required', 'min:3', 'max:20', 'unique:humans'],
+            'fatness' => ['required', 'decimal:0,4', 'min:0', 'max:100'],
+            'born_at' => ['required', 'date', Rule::date()->beforeOrEqual(today())],
+        ]);
+
+        $human->name = $request->name;
+        $human->born_at = $request->born_at;
+        $human->fatness = $request->fatness;
+        $human->save();
+
+        return redirect('/humans/'.$human->id);
     }
 
     /**
@@ -60,6 +85,7 @@ class HumanController extends Controller
      */
     public function destroy(Human $human)
     {
-        //
+        $human->delete();
+        return redirect('/humans');
     }
 }
